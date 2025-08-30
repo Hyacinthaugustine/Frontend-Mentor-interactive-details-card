@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@theme {
+  --color-white: hsl(0, 100%, 100%);
+  --color-gray-2: hsl(270, 3%, 87%);
+  --color-gray-4: hsl(212, 12%, 71%);
+  --color-purple: hsl(278, 68%, 11%);
+
+  --text-size: 18px;
+
+  --color-gradient: hsl(249, 99%, 64%) to hsl(278, 94%, 30%);
+  --color-red: hsl(0, 100%, 66%);
+  --font-space-Grotesk: "Space Grotesk", sans-serif;
+}
