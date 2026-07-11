@@ -4,11 +4,11 @@ interface InputProps {
   placeholder: string;
   className?: string;
   labelText: string;
-  onChange: (e: ChangeEvent<HTMLInputElement>) => void; // Explicitly typed for text inputs
-  error?: string; // Made optional since errors aren't always present
-  value: string; // Added to make it a controlled component
-  id: string; // Added to properly link label and input for accessibility
-  type?: "text" | "number" | "password"; // Optional type prop defaulting to text
+  onChange: (e: ChangeEvent<HTMLInputElement>) => void;
+  error?: string;
+  value: string;
+  id: string;
+  type?: "text" | "number" | "password";
 }
 
 const Input = ({
@@ -22,8 +22,7 @@ const Input = ({
   type = "text",
 }: InputProps) => {
   return (
-    <div className={`flex flex-col gap-1.5 w-full ${className}`}>
-      {/* Linked label and input using htmlFor and id */}
+    <div className={`flex flex-col gap-1.5 xl:gap-2.5 w-full ${className}`}>
       <label
         htmlFor={id}
         className="text-xs font-bold uppercase tracking-wider text-purple-950"
@@ -45,7 +44,6 @@ const Input = ({
           }`}
       />
 
-      {/* Conditional rendering for the error message */}
       {error && <span className="text-xs text-red-500 mt-0.5">{error}</span>}
     </div>
   );

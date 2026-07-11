@@ -1,10 +1,6 @@
 import { useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
-import { formatCardHolderName } from "../utilis/formatCardHolderName";
-import { formatCardNumber } from "../utilis/formatNumber";
-import { formatMonth } from "../utilis/formatMonth";
-import { formatYear } from "../utilis/FormarYear";
-import { formatCVC } from "../utilis/formatCVC";
+
 import Input from "./Input";
 import {
   validateCardHolderName,
@@ -14,13 +10,21 @@ import {
   validateCvcNumber,
 } from "../utilis/Validators";
 import type { CardHolderDetails } from "../types/cardTypes";
+import {
+  formatCardHolderName,
+  formatCardNumber,
+  formatCVC,
+  formatMonth,
+  formatYear,
+} from "../utilis/Formaters";
 
 interface FormProps {
   card: CardHolderDetails;
   setCard: React.Dispatch<React.SetStateAction<CardHolderDetails>>;
+  setIsSubmitted: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
-const Form = ({ card, setCard }: FormProps) => {
+const Form = ({ card, setCard, setIsSubmitted }: FormProps) => {
   const [errors, setErrors] = useState<
     Partial<Record<keyof CardHolderDetails, string>>
   >({});
@@ -29,17 +33,14 @@ const Form = ({ card, setCard }: FormProps) => {
     (field: keyof CardHolderDetails) => (e: ChangeEvent<HTMLInputElement>) => {
       let value = e.target.value;
 
-      if (field === "name") {
-        value = formatCardHolderName(value);
-      } else if (field === "number") {
-        value = formatCardNumber(value);
-      } else if (field === "month") {
-        value = formatMonth(value);
-      } else if (field === "year") {
-        value = formatYear(value);
-      } else if (field === "cvcNumber") {
-        value = formatCVC(value);
-      }
+      const formatters = {
+        name: formatCardHolderName,
+        number: formatCardNumber,
+        month: formatMonth,
+        year: formatYear,
+        cvcNumber: formatCVC,
+      };
+      value = formatters[field](value);
 
       setCard((prev) => ({
         ...prev,
@@ -86,13 +87,14 @@ const Form = ({ card, setCard }: FormProps) => {
     }
 
     console.log("Form Submitted Successfully:", card);
+    setIsSubmitted(true);
   };
 
   return (
-    <div className="col-span-5 col-start-7 flex items-center justify-center bg-white p-8">
+    <div className="col-span-12 lg:col-span-5 md:col-span-4 md:col-start-8 lg:col-start-7 flex items-center justify-center md:p-0 px-6 pb-12 pt-16 lg:p-8">
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-[380px] flex flex-col gap-6"
+        className="w-full md:max-w-77.5 lg:max-w-95 flex flex-col gap-6"
       >
         <Input
           id="card-name"
